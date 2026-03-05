@@ -1,0 +1,2109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2025质量安全文化荣誉体系全景图</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #023B33;
+            --deep-green: #002D28;
+            --light-green: #68A89D;
+            --lighter-green: #C4E0DC;
+            --warm-gold: #CEA472;
+            --light-gold: #E3B88F;
+            --gold: #D89B5F;
+            --gray-dark: #676969;
+            --gray-medium: #A9A9A9;
+            --gray-light: #CCCCCC;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, var(--lighter-green) 0%, #fff 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        [contenteditable="true"] {
+            outline: 2px dashed var(--warm-gold);
+            outline-offset: 2px;
+            padding: 4px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            cursor: text;
+        }
+
+        [contenteditable="true"]:focus {
+            outline: 2px solid var(--primary-green);
+            background: rgba(206, 164, 114, 0.1);
+        }
+
+        /* 可选中元素样式 */
+        .selectable {
+            cursor: pointer;
+            position: relative;
+        }
+
+        .selectable:hover {
+            outline: 2px dashed var(--warm-gold);
+        }
+
+        .selectable.selected {
+            outline: 3px solid var(--warm-gold);
+        }
+
+        /* 编辑工具栏 */
+        .edit-toolbar {
+            display: none;
+            position: fixed;
+            top: 100px;
+            right: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.2);
+            z-index: 999;
+            min-width: 250px;
+        }
+
+        .edit-toolbar.active {
+            display: block;
+        }
+
+        .edit-toolbar h3 {
+            color: var(--primary-green);
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            border-bottom: 2px solid var(--lighter-green);
+            padding-bottom: 10px;
+        }
+
+        .toolbar-group {
+            margin-bottom: 15px;
+        }
+
+        .toolbar-group label {
+            display: block;
+            color: var(--gray-dark);
+            font-size: 12px;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .toolbar-group select,
+        .toolbar-group input {
+            width: 100%;
+            padding: 8px;
+            border: 2px solid var(--light-green);
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .toolbar-group select:focus,
+        .toolbar-group input:focus {
+            outline: none;
+            border-color: var(--primary-green);
+        }
+
+        .color-picker-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .color-picker-group input[type="color"] {
+            width: 50px;
+            height: 35px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .toolbar-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .toolbar-btn {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .toolbar-btn.apply {
+            background: var(--warm-gold);
+            color: white;
+        }
+
+        .toolbar-btn.apply:hover {
+            background: var(--gold);
+        }
+
+        .toolbar-btn.reset {
+            background: var(--gray-light);
+            color: var(--gray-dark);
+        }
+
+        .toolbar-btn.reset:hover {
+            background: var(--gray-medium);
+            color: white;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--deep-green) 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(2, 59, 51, 0.3);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--warm-gold);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--gold);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(211, 165, 117, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--light-green);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-green);
+            transform: translateY(-2px);
+        }
+
+        /* 标准金字塔样式 */
+        .honor-system {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .honor-system h2 {
+            color: var(--primary-green);
+            text-align: center;
+            font-size: 2em;
+            margin-bottom: 40px;
+        }
+
+        .pyramid-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            position: relative;
+            min-height: 500px;
+        }
+
+        .pyramid-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .pyramid-level {
+            position: relative;
+            margin: 0 auto 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+        }
+
+        .pyramid-level:hover {
+            transform: scale(1.02);
+            filter: brightness(1.1);
+        }
+
+        .pyramid-level.level-4 {
+            width: 30%;
+            height: 100px;
+            background: linear-gradient(135deg, var(--warm-gold) 0%, var(--light-gold) 100%);
+            z-index: 4;
+            clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+            margin-bottom: 10px;
+        }
+
+        .pyramid-level.level-3 {
+            width: 50%;
+            height: 110px;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--light-green) 100%);
+            z-index: 3;
+            margin-top: -5px;
+        }
+
+        .pyramid-level.level-2 {
+            width: 70%;
+            height: 120px;
+            background: linear-gradient(135deg, var(--light-green) 0%, var(--lighter-green) 100%);
+            z-index: 2;
+            margin-top: -5px;
+        }
+
+        .pyramid-level.level-1 {
+            width: 90%;
+            height: 130px;
+            background: linear-gradient(135deg, var(--lighter-green) 0%, #e0f0ee 100%);
+            z-index: 1;
+            margin-top: -5px;
+        }
+
+        .pyramid-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            width: 80%;
+            color: white;
+        }
+
+        .pyramid-level.level-1 .pyramid-content,
+        .pyramid-level.level-2 .pyramid-content {
+            color: var(--deep-green);
+        }
+
+        .pyramid-content h3 {
+            font-size: 1.3em;
+            margin-bottom: 5px;
+        }
+
+        .pyramid-content p {
+            font-size: 0.75em;
+            opacity: 0.95;
+            line-height: 1.4;
+        }
+
+        .calendar-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--lighter-green);
+        }
+
+        .calendar-header h2 {
+            color: var(--primary-green);
+            font-size: 1.8em;
+        }
+
+        .year-selector {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .year-selector select {
+            padding: 8px 15px;
+            border: 2px solid var(--light-green);
+            border-radius: 8px;
+            font-size: 16px;
+            color: var(--primary-green);
+            background: white;
+            cursor: pointer;
+        }
+
+        .months-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .month-card {
+            background: linear-gradient(135deg, var(--lighter-green) 0%, white 100%);
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+        }
+
+        .month-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(2, 59, 51, 0.15);
+            border-color: var(--primary-green);
+        }
+
+        .month-name {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: var(--primary-green);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .event-badge {
+            background: var(--warm-gold);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7em;
+            font-weight: 500;
+        }
+
+        .add-event-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--light-green);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .add-event-badge:hover {
+            background: var(--primary-green);
+            transform: scale(1.1);
+        }
+
+        .month-card.edit-mode .add-event-badge {
+            display: flex;
+        }
+
+        .event-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .event-item {
+            padding: 12px;
+            margin-bottom: 10px;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid var(--warm-gold);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .event-item:hover {
+            background: var(--lighter-green);
+            transform: translateX(5px);
+        }
+
+        .event-title {
+            font-weight: 600;
+            color: var(--deep-green);
+            margin-bottom: 5px;
+        }
+
+        .event-type {
+            font-size: 0.85em;
+            color: var(--gray-dark);
+        }
+
+        .event-delete-btn {
+            position: absolute;
+            top: 50%;
+            right: 10px;
+            transform: translateY(-50%);
+            width: 24px;
+            height: 24px;
+            background: rgba(255, 0, 0, 0.8);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .event-delete-btn:hover {
+            background: rgba(255, 0, 0, 1);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .event-item.edit-mode .event-delete-btn {
+            display: flex;
+        }
+
+        /* 模态框样式 */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            margin: 3% auto;
+            padding: 0;
+            width: 90%;
+            max-width: 900px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.3s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--deep-green) 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 20px 20px 0 0;
+            position: relative;
+        }
+
+        .modal-header h2 {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+
+        .modal-header .event-meta {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .close {
+            position: absolute;
+            right: 30px;
+            top: 30px;
+            color: white;
+            font-size: 35px;
+            font-weight: 300;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .close:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .photos-section {
+            background: linear-gradient(135deg, var(--lighter-green) 0%, white 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .photos-section h3 {
+            color: var(--primary-green);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .photos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .photo-card {
+            position: relative;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            aspect-ratio: 4/3;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(2, 59, 51, 0.2);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-card .delete-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 28px;
+            height: 28px;
+            background: rgba(255, 0, 0, 0.8);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .photo-card .delete-btn:hover {
+            background: rgba(255, 0, 0, 1);
+            transform: scale(1.15);
+        }
+
+        .photo-card.edit-mode .delete-btn {
+            display: flex;
+        }
+
+        .add-photo-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--light-green);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .add-photo-btn:hover {
+            background: var(--primary-green);
+            transform: translateY(-2px);
+        }
+
+        .photo-input-group {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border: 2px dashed var(--light-green);
+        }
+
+        .photo-input-group.active {
+            display: block;
+        }
+
+        .photo-input-group input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid var(--light-green);
+            border-radius: 6px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .photo-input-group .btn-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .photo-input-group button {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .photo-input-group .btn-confirm {
+            background: var(--warm-gold);
+            color: white;
+        }
+
+        .photo-input-group .btn-confirm:hover {
+            background: var(--gold);
+        }
+
+        .photo-input-group .btn-cancel {
+            background: var(--gray-light);
+            color: var(--gray-dark);
+        }
+
+        .photo-input-group .btn-cancel:hover {
+            background: var(--gray-medium);
+            color: white;
+        }
+
+        .upload-method-btn {
+            flex: 1;
+            padding: 10px 15px;
+            border: 2px solid var(--light-green);
+            border-radius: 6px;
+            background: white;
+            color: var(--primary-green);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .upload-method-btn:hover {
+            background: var(--lighter-green);
+        }
+
+        .upload-method-btn.active {
+            background: var(--primary-green);
+            color: white;
+            border-color: var(--primary-green);
+        }
+
+        .photo-viewer {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .photo-viewer-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+            margin: auto;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .photo-viewer-content img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .no-photos-message {
+            text-align: center;
+            padding: 30px;
+            color: var(--gray-dark);
+            font-style: italic;
+        }
+
+        .detail-section {
+            margin-bottom: 25px;
+        }
+
+        .detail-section h3 {
+            color: var(--primary-green);
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--lighter-green);
+        }
+
+        .detail-section ul {
+            list-style-position: inside;
+            color: var(--gray-dark);
+            line-height: 1.8;
+        }
+
+        .detail-section p {
+            color: var(--gray-dark);
+            line-height: 1.8;
+        }
+
+        .register-section {
+            background: linear-gradient(135deg, var(--lighter-green) 0%, white 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 30px;
+        }
+
+        .register-section h3 {
+            color: var(--primary-green);
+            margin-bottom: 15px;
+        }
+
+        .register-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--light-green);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .register-input:focus {
+            outline: none;
+            border-color: var(--primary-green);
+        }
+
+        .register-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--warm-gold);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .register-btn:hover {
+            background: var(--gold);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(211, 165, 117, 0.4);
+        }
+
+        .edit-mode-btn {
+            background: var(--light-green);
+        }
+
+        .edit-mode-btn:hover {
+            background: var(--primary-green);
+        }
+
+        .edit-indicator {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--warm-gold);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            box-shadow: 0 5px 20px rgba(206, 164, 114, 0.5);
+            display: none;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            animation: pulse 2s ease-in-out infinite;
+            z-index: 999;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .form-modal {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--primary-green);
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid var(--light-green);
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-green);
+        }
+
+        .form-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .form-actions button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .form-actions .btn-submit {
+            background: var(--warm-gold);
+            color: white;
+        }
+
+        .form-actions .btn-submit:hover {
+            background: var(--gold);
+        }
+
+        .form-actions .btn-cancel {
+            background: var(--gray-light);
+            color: var(--gray-dark);
+        }
+
+        .form-actions .btn-cancel:hover {
+            background: var(--gray-medium);
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .months-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                width: 95%;
+                margin: 5% auto;
+            }
+
+            .pyramid-content h3 {
+                font-size: 1em;
+            }
+
+            .pyramid-content p {
+                font-size: 0.65em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <div class="header" id="pageHeader">
+            <h1 contenteditable="false" id="mainTitle">🏆 2025质量安全文化荣誉体系全景图</h1>
+            <p contenteditable="false" id="mainSubtitle">打造有凝聚力、有战斗力，协作、开放、实事求是的高质量安全团队</p>
+        </div>
+
+        <!-- 工具栏 -->
+        <div class="toolbar">
+            <button class="btn btn-primary" onclick="toggleEditMode()">
+                <span>✏️</span>
+                <span id="editModeText">开启编辑模式</span>
+            </button>
+            <button class="btn btn-secondary" onclick="exportData()">
+                <span>💾</span>
+                <span>导出数据</span>
+            </button>
+            <button class="btn btn-secondary" onclick="shareLink()">
+                <span>🔗</span>
+                <span>分享链接</span>
+            </button>
+        </div>
+
+        <!-- 荣誉体系金字塔 -->
+        <div class="honor-system" id="honorSystemSection">
+            <h2 contenteditable="false" id="honorTitle">质量安全荣誉体系 V2.0</h2>
+            <div class="pyramid-container">
+                <div class="pyramid-wrapper">
+                    <div class="pyramid-level level-4" id="pyramidLevel4">
+                        <div class="pyramid-content">
+                            <h3 contenteditable="false">公司级</h3>
+                            <p contenteditable="false">团队类：质量典范 | 个人类：质量之星</p>
+                        </div>
+                    </div>
+                    <div class="pyramid-level level-3" id="pyramidLevel3">
+                        <div class="pyramid-content">
+                            <h3 contenteditable="false">群组级</h3>
+                            <p contenteditable="false">团队类：质量标杆 | 个人类：技能冠军</p>
+                        </div>
+                    </div>
+                    <div class="pyramid-level level-2" id="pyramidLevel2">
+                        <div class="pyramid-content">
+                            <h3 contenteditable="false">一级部门级</h3>
+                            <p contenteditable="false">王者梯级、质量专家/骨干 | 实战人人、优秀院校生、业务管理者</p>
+                        </div>
+                    </div>
+                    <div class="pyramid-level level-1" id="pyramidLevel1">
+                        <div class="pyramid-content">
+                            <h3 contenteditable="false">二级部门级</h3>
+                            <p contenteditable="false">TBD - 待各部门自定义设置</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 年度活动日历 -->
+        <div class="calendar-container" id="calendarSection">
+            <div class="calendar-header">
+                <h2 contenteditable="false">📅 年度活动日历</h2>
+                <div class="year-selector">
+                    <label for="yearSelect">选择年份：</label>
+                    <select id="yearSelect" onchange="updateCalendar()">
+                        <option value="2025">2025年</option>
+                        <option value="2026" selected>2026年</option>
+                    </select>
+                </div>
+            </div>
+            <div class="months-grid" id="monthsGrid"></div>
+        </div>
+    </div>
+
+    <!-- 活动详情模态框 -->
+    <div id="eventModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close" onclick="closeModal()">&times;</span>
+                <h2 id="modalTitle" contenteditable="false"></h2>
+                <div class="event-meta" id="modalMeta"></div>
+            </div>
+            <div class="modal-body">
+                <!-- 照片区域 -->
+                <div class="photos-section">
+                    <h3>
+                        <span>📸 活动照片</span>
+                        <span id="photoCount" style="font-size: 0.8em; color: var(--gray-dark); font-weight: normal;"></span>
+                    </h3>
+                    <div class="photos-grid" id="photosGrid"></div>
+                    <div id="addPhotoControl" style="display: none;">
+                        <button class="add-photo-btn" onclick="showPhotoInput()">
+                            <span>➕</span>
+                            <span>添加照片</span>
+                        </button>
+                        <div class="photo-input-group" id="photoInputGroup">
+                            <div style="margin-bottom: 15px;">
+                                <label style="display: block; margin-bottom: 8px; color: var(--primary-green); font-weight: 600;">选择上传方式：</label>
+                                <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                                    <button type="button" class="upload-method-btn active" onclick="switchUploadMethod('url')" id="urlMethodBtn">
+                                        <span>🔗</span> URL链接
+                                    </button>
+                                    <button type="button" class="upload-method-btn" onclick="switchUploadMethod('file')" id="fileMethodBtn">
+                                        <span>📁</span> 本地文件
+                                    </button>
+                                </div>
+                            </div>
+                            <div id="urlUploadArea">
+                                <input type="text" id="photoUrlInput" placeholder="请输入照片URL链接（支持图床、飞书文档图片等）">
+                            </div>
+                            <div id="fileUploadArea" style="display: none;">
+                                <input type="file" id="photoFileInput" accept="image/*" style="display: block; width: 100%; padding: 10px; border: 2px solid var(--light-green); border-radius: 6px; margin-bottom: 10px; cursor: pointer;">
+                                <div id="filePreview" style="display: none; margin-top: 10px;">
+                                    <img id="previewImage" style="max-width: 100%; max-height: 200px; border-radius: 8px; display: block; margin: 0 auto;">
+                                </div>
+                            </div>
+                            <div class="btn-group">
+                                <button class="btn-confirm" onclick="addPhoto()">确认添加</button>
+                                <button class="btn-cancel" onclick="cancelPhotoInput()">取消</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>📋 活动详情</h3>
+                    <div id="modalDescription" contenteditable="false"></div>
+                </div>
+                <div class="detail-section">
+                    <h3>🎯 活动目标</h3>
+                    <div id="modalObjectives" contenteditable="false"></div>
+                </div>
+                <div class="detail-section">
+                    <h3>👥 参与对象</h3>
+                    <div id="modalAudience" contenteditable="false"></div>
+                </div>
+                <div class="register-section">
+                    <h3>🔗 活动报名</h3>
+                    <input type="text" class="register-input" id="registerLink" placeholder="点击编辑模式后可设置飞书文档链接">
+                    <button class="register-btn" id="registerBtn" onclick="handleRegister()">
+                        <span>🚀</span>
+                        <span>立即报名</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 新增活动模态框 -->
+    <div id="addEventModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close" onclick="closeAddEventModal()">&times;</span>
+                <h2>➕ 新增活动</h2>
+            </div>
+            <div class="form-modal">
+                <div class="form-group">
+                    <label>活动标题 *</label>
+                    <input type="text" id="newEventTitle" placeholder="请输入活动标题">
+                </div>
+                <div class="form-group">
+                    <label>活动类型 *</label>
+                    <select id="newEventType">
+                        <option value="激励表彰类">激励表彰类</option>
+                        <option value="激励沟通类">激励沟通类</option>
+                        <option value="激励融合类">激励融合类</option>
+                        <option value="激励关怀类">激励关怀类</option>
+                        <option value="项目激励类">项目激励类</option>
+                        <option value="节日主题活动">节日主题活动</option>
+                        <option value="全员关怀类">全员关怀类</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>活动日期 *</label>
+                    <input type="text" id="newEventDate" placeholder="例如：2025年3月">
+                </div>
+                <div class="form-group">
+                    <label>活动时长 *</label>
+                    <input type="text" id="newEventDuration" placeholder="例如：2小时">
+                </div>
+                <div class="form-group">
+                    <label>参与对象 *</label>
+                    <input type="text" id="newEventAudience" placeholder="例如：120名校招生">
+                </div>
+                <div class="form-group">
+                    <label>活动描述 *</label>
+                    <textarea id="newEventDescription" placeholder="简要描述活动内容"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>活动目标（每行一个，支持多行）*</label>
+                    <textarea id="newEventObjectives" placeholder="例如：&#10;入职培训：质量安全文化导入&#10;圆桌讨论：热点问题交流"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button class="btn-submit" onclick="submitNewEvent()">创建活动</button>
+                    <button class="btn-cancel" onclick="closeAddEventModal()">取消</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 照片浏览器 -->
+    <div id="photoViewer" class="photo-viewer">
+        <span class="close" onclick="closePhotoViewer()">&times;</span>
+        <div class="photo-viewer-content">
+            <img id="viewerImage" src="" alt="活动照片">
+        </div>
+    </div>
+
+    <!-- 编辑模式指示器 -->
+    <div class="edit-indicator" id="editIndicator">
+        <span>✏️</span>
+        <span>编辑模式已开启</span>
+    </div>
+
+    <!-- 样式编辑工具栏 -->
+    <div class="edit-toolbar" id="editToolbar">
+        <h3>🎨 样式编辑</h3>
+        <div class="toolbar-group">
+            <label>字体</label>
+            <select id="fontFamily">
+                <option value="inherit">默认字体</option>
+                <option value="'Microsoft YaHei', sans-serif">微软雅黑</option>
+                <option value="'SimHei', sans-serif">黑体</option>
+                <option value="'SimSun', serif">宋体</option>
+                <option value="'KaiTi', serif">楷体</option>
+                <option value="'FangSong', serif">仿宋</option>
+                <option value="Arial, sans-serif">Arial</option>
+                <option value="'Times New Roman', serif">Times New Roman</option>
+            </select>
+        </div>
+        <div class="toolbar-group">
+            <label>字号</label>
+            <input type="number" id="fontSize" placeholder="字号 (px)" min="12" max="100" value="16">
+        </div>
+        <div class="toolbar-group">
+            <label>字重</label>
+            <select id="fontWeight">
+                <option value="normal">正常</option>
+                <option value="bold">加粗</option>
+                <option value="600">半粗</option>
+                <option value="300">细体</option>
+            </select>
+        </div>
+        <div class="toolbar-group">
+            <label>文字颜色</label>
+            <div class="color-picker-group">
+                <input type="color" id="textColor" value="#000000">
+                <input type="text" id="textColorHex" placeholder="#000000" style="flex: 1;">
+            </div>
+        </div>
+        <div class="toolbar-group">
+            <label>背景颜色</label>
+            <div class="color-picker-group">
+                <input type="color" id="bgColor" value="#ffffff">
+                <input type="text" id="bgColorHex" placeholder="#ffffff" style="flex: 1;">
+            </div>
+        </div>
+        <div class="toolbar-actions">
+            <button class="toolbar-btn apply" onclick="applyStyles()">应用</button>
+            <button class="toolbar-btn reset" onclick="resetStyles()">重置</button>
+        </div>
+        <div style="margin-top: 15px; padding-top: 15px; border-top: 2px solid var(--lighter-green);">
+            <p style="font-size: 12px; color: var(--gray-dark); margin: 0;">
+                💡 提示：点击选中文字元素后可编辑字体和字号
+            </p>
+        </div>
+    </div>
+
+    <!-- 隐藏的文件输入 -->
+    <input type="file" id="fileInput" style="display: none;" accept=".json">
+
+    <script>
+        let editMode = false;
+        let currentEvent = null;
+        let newEventMonth = null;
+        let newEventYear = null;
+        let uploadMethod = 'url'; // 'url' or 'file'
+        let selectedElement = null; // 当前选中的元素
+
+        // 编辑权限密码（可以自定义修改）
+        const EDIT_PASSWORD = 'lixiang2025';
+
+        const eventsData = {
+            2025: {
+                1: [{id: 'honor-2025', title: '2025年终荣誉激励', type: '激励表彰类', date: '2025年1月', duration: '待定', audience: '覆盖全部白领230人及优秀蓝领', description: '对全年的质量安全工作进行全面总结，回顾取得的成绩和存在的问题', objectives: ['工作总结：回顾年度质量安全成果', '表彰奖励：颁发荣誉证书和奖金', '展望未来：制定下一年度工作计划'], registerLink: '', photos: []}],
+                3: [{id: 'roundtable-q1', title: 'Q1白领圆桌会', type: '激励沟通类', date: '2025年3月', duration: '2小时', audience: '120名校招生', description: '质量安全新思维，质量人才共成长', objectives: ['入职培训：质量安全文化导入', '圆桌讨论：热点问题交流', '项目实践：参与实际项目', '导师带徒：资深导师指导'], registerLink: '', photos: []}, {id: 'hr-meeting-q1', title: 'Q1 HR面对面', type: '激励沟通类', date: '2025年3月', duration: '2小时', audience: '全体白领', description: '与HR团队面对面交流，解答疑问，传递公司文化', objectives: ['政策解读：最新人力资源政策', '问题解答：员工关心的问题', '文化传递：公司价值观宣导'], registerLink: '', photos: []}],
+                4: [{id: 'blue-collar-q2', title: 'Q2蓝领座谈会', type: '激励沟通类', date: '2025年4月', duration: '2小时', audience: '1300名蓝领', description: '制造质量蓝领座谈会，倾听一线声音', objectives: ['问题收集：一线质量问题反馈', '经验分享：优秀员工经验交流', '改善建议：质量改进提案'], registerLink: '', photos: []}],
+                6: [{id: 'children-day', title: '六一儿童节特别活动', type: '节日主题活动', date: '2025年6月1日', duration: '2小时', audience: '240名白领及家属', description: '我心中的质量安全 - 员工家属绘画展览', objectives: ['家庭参与：邀请员工子女参加', '绘画展览：质量安全主题创作', '亲情传递：增强家庭认同感'], registerLink: '', photos: []}, {id: 'roundtable-q2', title: 'Q2白领圆桌会', type: '激励沟通类', date: '2025年6月', duration: '2小时', audience: '120名校招生', description: '质量安全新思维，质量人才共成长', objectives: ['半年总结：上半年工作回顾', '经验分享：优秀案例学习', '下半年规划：目标设定'], registerLink: '', photos: []}, {id: 'hr-meeting-q2', title: 'Q2 HR面对面', type: '激励沟通类', date: '2025年6月', duration: '2小时', audience: '全体白领', description: '半年度HR交流会', objectives: ['半年回顾：人力资源工作总结', '答疑解惑：员工问题解答', '展望未来：下半年规划'], registerLink: '', photos: []}],
+                7: [{id: 'sports-summer', title: '质量安全"挑战者杯"运动会（夏季）', type: '激励融合类', date: '2025年7月', duration: '1-2周', audience: '质量安全全员', description: '挑战极限，球场相见 - 趣味运动与竞技比赛', objectives: ['趣味赛事：H1级别轻松参与', '竞技比赛：H2级别篮球、羽毛球、乒乓球、拔河', '团队协作：跨部门联谊', '健康文化：提升员工体质'], registerLink: '', photos: []}, {id: 'blue-collar-q3', title: 'Q3蓝领座谈会', type: '激励沟通类', date: '2025年7月', duration: '2小时', audience: '1300名蓝领', description: '制造质量蓝领座谈会', objectives: ['暑期关怀：高温作业关怀', '安全强化：夏季安全提醒', '问题解决：及时响应需求'], registerLink: '', photos: []}],
+                9: [{id: 'sports-autumn', title: '质量安全"挑战者杯"运动会（秋季）', type: '激励融合类', date: '2025年9月', duration: '1-2周', audience: '质量安全全员', description: '挑战极限，球场相见 - 秋季运动嘉年华', objectives: ['延续夏季赛事', '新增项目：根据员工反馈调整', '拓展蓝领参与度'], registerLink: '', photos: []}, {id: 'mid-autumn', title: '中秋质量安全团圆会', type: '节日主题活动', date: '2025年9月（中秋前夕）', duration: '2小时', audience: '240名白领及家属', description: '中秋佳节，质量团圆', objectives: ['文艺表演：质量安全主题节目', '互动游戏：质量知识问答', '亲情传递：家属共同参与'], registerLink: '', photos: []}, {id: 'roundtable-q3', title: 'Q3白领圆桌会', type: '激励沟通类', date: '2025年9月', duration: '2小时', audience: '120名校招生', description: '质量安全新思维，质量人才共成长', objectives: ['三季度总结', '年底冲刺动员', '职业发展规划'], registerLink: '', photos: []}, {id: 'hr-meeting-q3', title: 'Q3 HR面对面', type: '激励沟通类', date: '2025年9月', duration: '2小时', audience: '全体白领', description: '第三季度HR交流会', objectives: ['绩效沟通', '年终准备', '发展规划'], registerLink: '', photos: []}],
+                10: [{id: 'blue-collar-q4', title: 'Q4蓝领座谈会', type: '激励沟通类', date: '2025年10月', duration: '2小时', audience: '1300名蓝领', description: '制造质量蓝领座谈会', objectives: ['年终总结准备', '安全生产强化', '节日慰问安排'], registerLink: '', photos: []}],
+                11: [{id: 'quality-month', title: '质量安全月活动', type: '节日主题活动', date: '2025年11月', duration: '一个月', audience: '质量安全全员', description: '全员质量安全意识提升月', objectives: ['宣传推广：质量安全知识普及', '主题活动：知识竞赛、演讲比赛、随手拍', '专项检查：全面质量安全检查', '表彰奖励：优秀个人和团队'], registerLink: '', photos: []}],
+                12: [{id: 'year-end-summary', title: '年终质量安全总结表彰大会', type: '激励表彰类', date: '2025年12月底', duration: '待定', audience: '覆盖全部白领及优秀蓝领', description: '2025年度质量安全工作全面总结', objectives: ['工作总结：全年成果回顾', '表彰奖励：年度优秀表彰', '展望2026：新年规划'], registerLink: '', photos: []}, {id: 'roundtable-q4', title: 'Q4白领圆桌会', type: '激励沟通类', date: '2025年12月', duration: '2小时', audience: '120名校招生', description: '年终总结与展望', objectives: ['全年回顾', '成长分享', '新年展望'], registerLink: '', photos: []}, {id: 'hr-meeting-q4', title: 'Q4 HR面对面', type: '激励沟通类', date: '2025年12月', duration: '2小时', audience: '全体白领', description: '年终HR交流会', objectives: ['年度总结', '绩效反馈', '来年规划'], registerLink: '', photos: []}]
+            },
+            2026: {
+                // 2026年数据结构，可以自行添加活动
+            }
+        };
+
+        window.onload = function() {
+            loadSavedData();
+            updateCalendar();
+            loadElementStyles();
+        };
+
+        function loadSavedData() {
+            const saved = localStorage.getItem('qualityEventsData');
+            if (saved) {
+                try {
+                    const data = JSON.parse(saved);
+                    Object.assign(eventsData, data.events || {});
+
+                    // 确保所有活动都有photos数组
+                    for (let year in eventsData) {
+                        for (let month in eventsData[year]) {
+                            eventsData[year][month].forEach(event => {
+                                if (!event.photos) event.photos = [];
+                            });
+                        }
+                    }
+                } catch (e) {
+                    console.error('数据加载失败', e);
+                }
+            }
+        }
+
+        function saveData() {
+            // 保存前保存可编辑内容
+            if (editMode && currentEvent) {
+                saveEditableContent();
+            }
+
+            const data = { events: eventsData };
+            localStorage.setItem('qualityEventsData', JSON.stringify(data));
+        }
+
+        function saveEditableContent() {
+            if (!currentEvent) return;
+
+            const event = currentEvent.event;
+            event.title = document.getElementById('modalTitle').innerText;
+            event.description = document.getElementById('modalDescription').innerText;
+            event.audience = document.getElementById('modalAudience').innerText;
+
+            // 保存目标列表
+            const objList = document.getElementById('modalObjectives').innerText.trim().split('\n').filter(line => line.trim());
+            event.objectives = objList;
+
+            event.registerLink = document.getElementById('registerLink').value;
+        }
+
+        function updateCalendar() {
+            const year = document.getElementById('yearSelect').value;
+            const grid = document.getElementById('monthsGrid');
+            grid.innerHTML = '';
+
+            if (!eventsData[year]) {
+                eventsData[year] = {};
+            }
+
+            const months = ['一月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '十一月', '十二月'];
+
+            months.forEach((month, index) => {
+                const monthNum = index + 1;
+                const events = eventsData[year][monthNum] || [];
+
+                const card = document.createElement('div');
+                card.className = 'month-card' + (editMode ? ' edit-mode' : '');
+
+                const addBadge = document.createElement('div');
+                addBadge.className = 'add-event-badge';
+                addBadge.innerHTML = '+';
+                addBadge.onclick = (e) => {
+                    e.stopPropagation();
+                    openAddEventModal(year, monthNum);
+                };
+                card.appendChild(addBadge);
+
+                const content = document.createElement('div');
+                content.innerHTML = `
+                    <div class="month-name">
+                        ${month}
+                        ${events.length > 0 ? `<span class="event-badge">${events.length}项活动</span>` : ''}
+                    </div>
+                    <ul class="event-list">
+                        ${events.length > 0 ? events.map(event => `
+                            <li class="event-item ${editMode ? 'edit-mode' : ''}" onclick="showEventDetail('${event.id}', ${year}, ${monthNum})">
+                                <div class="event-title">${event.title}</div>
+                                <div class="event-type">${event.type}</div>
+                                ${editMode ? `<button class="event-delete-btn" onclick="event.stopPropagation(); deleteEvent('${event.id}', ${year}, ${monthNum})">×</button>` : ''}
+                            </li>
+                        `).join('') : '<li style="color: #999; text-align: center; padding: 20px;">本月暂无活动</li>'}
+                    </ul>
+                `;
+                card.appendChild(content);
+                grid.appendChild(card);
+            });
+
+            // 如果编辑模式开启，为新生成的月份卡片添加选择功能
+            if (editMode) {
+                document.querySelectorAll('.month-card').forEach(el => makeSelectable(el));
+            }
+        }
+
+        function openAddEventModal(year, month) {
+            if (!editMode) {
+                alert('请先开启编辑模式');
+                return;
+            }
+            newEventYear = year;
+            newEventMonth = month;
+
+            // 清空表单
+            document.getElementById('newEventTitle').value = '';
+            document.getElementById('newEventType').selectedIndex = 0;
+            document.getElementById('newEventDate').value = `${year}年${month}月`;
+            document.getElementById('newEventDuration').value = '';
+            document.getElementById('newEventAudience').value = '';
+            document.getElementById('newEventDescription').value = '';
+            document.getElementById('newEventObjectives').value = '';
+
+            document.getElementById('addEventModal').style.display = 'block';
+        }
+
+        function closeAddEventModal() {
+            document.getElementById('addEventModal').style.display = 'none';
+            newEventYear = null;
+            newEventMonth = null;
+        }
+
+        function submitNewEvent() {
+            const title = document.getElementById('newEventTitle').value.trim();
+            const type = document.getElementById('newEventType').value;
+            const date = document.getElementById('newEventDate').value.trim();
+            const duration = document.getElementById('newEventDuration').value.trim();
+            const audience = document.getElementById('newEventAudience').value.trim();
+            const description = document.getElementById('newEventDescription').value.trim();
+            const objectivesText = document.getElementById('newEventObjectives').value.trim();
+
+            if (!title || !date || !duration || !audience || !description || !objectivesText) {
+                alert('请填写所有必填字段');
+                return;
+            }
+
+            const objectives = objectivesText.split('\n').filter(line => line.trim()).map(line => line.trim());
+
+            const newEvent = {
+                id: 'event-' + Date.now(),
+                title,
+                type,
+                date,
+                duration,
+                audience,
+                description,
+                objectives,
+                registerLink: '',
+                photos: []
+            };
+
+            if (!eventsData[newEventYear][newEventMonth]) {
+                eventsData[newEventYear][newEventMonth] = [];
+            }
+
+            eventsData[newEventYear][newEventMonth].push(newEvent);
+            saveData();
+            updateCalendar();
+            closeAddEventModal();
+            alert('活动创建成功！');
+        }
+
+        function deleteEvent(eventId, year, month) {
+            if (!editMode) return;
+
+            if (confirm('确定要删除此活动吗？此操作不可恢复！')) {
+                const events = eventsData[year][month];
+                const index = events.findIndex(e => e.id === eventId);
+                if (index !== -1) {
+                    events.splice(index, 1);
+                    saveData();
+                    updateCalendar();
+                    alert('活动已删除');
+                }
+            }
+        }
+
+        function showEventDetail(eventId, year, month) {
+            let event = null;
+
+            if (eventsData[year]?.[month]) {
+                event = eventsData[year][month].find(e => e.id === eventId);
+            }
+
+            if (!event) return;
+
+            currentEvent = { event, year, month };
+
+            document.getElementById('modalTitle').textContent = event.title;
+            document.getElementById('modalMeta').innerHTML = `
+                <span contenteditable="false">📅 ${event.date || ''}</span>
+                <span contenteditable="false">⏱️ ${event.duration || ''}</span>
+                <span contenteditable="false">🏷️ ${event.type}</span>
+            `;
+            document.getElementById('modalDescription').textContent = event.description;
+            document.getElementById('modalObjectives').innerHTML = event.objectives.map(obj => `<div>${obj}</div>`).join('');
+            document.getElementById('modalAudience').textContent = event.audience;
+
+            const linkInput = document.getElementById('registerLink');
+            linkInput.value = event.registerLink || '';
+            linkInput.readOnly = !editMode;
+
+            renderPhotos();
+
+            document.getElementById('eventModal').style.display = 'block';
+
+            // 设置可编辑属性
+            updateEditableMode();
+        }
+
+        function updateEditableMode() {
+            const editableElements = [
+                'modalTitle',
+                'modalDescription',
+                'modalObjectives',
+                'modalAudience'
+            ];
+
+            editableElements.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.contentEditable = editMode;
+                }
+            });
+
+            document.getElementById('registerLink').readOnly = !editMode;
+            document.getElementById('addPhotoControl').style.display = editMode ? 'block' : 'none';
+
+            const registerBtn = document.getElementById('registerBtn');
+            if (editMode) {
+                registerBtn.classList.add('edit-mode-btn');
+                registerBtn.innerHTML = '<span>✏️</span><span>编辑报名链接</span>';
+            } else {
+                registerBtn.classList.remove('edit-mode-btn');
+                registerBtn.innerHTML = '<span>🚀</span><span>立即报名</span>';
+            }
+
+            renderPhotos();
+        }
+
+        function renderPhotos() {
+            if (!currentEvent) return;
+
+            const photos = currentEvent.event.photos || [];
+            const grid = document.getElementById('photosGrid');
+            const photoCount = document.getElementById('photoCount');
+
+            photoCount.textContent = photos.length > 0 ? `(${photos.length}张)` : '';
+
+            if (photos.length === 0) {
+                grid.innerHTML = '<div class="no-photos-message">暂无活动照片</div>';
+            } else {
+                grid.innerHTML = photos.map((photo, index) => `
+                    <div class="photo-card ${editMode ? 'edit-mode' : ''}" onclick="viewPhoto('${photo}')">
+                        <img src="${photo}" alt="活动照片" onerror="this.parentElement.innerHTML='<div class=placeholder>🖼️</div>'">
+                        <button class="delete-btn" onclick="event.stopPropagation(); deletePhoto(${index})">×</button>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function showPhotoInput() {
+            document.getElementById('photoInputGroup').classList.add('active');
+            // 监听文件选择
+            const fileInput = document.getElementById('photoFileInput');
+            fileInput.addEventListener('change', previewFile);
+        }
+
+        function switchUploadMethod(method) {
+            uploadMethod = method;
+
+            const urlBtn = document.getElementById('urlMethodBtn');
+            const fileBtn = document.getElementById('fileMethodBtn');
+            const urlArea = document.getElementById('urlUploadArea');
+            const fileArea = document.getElementById('fileUploadArea');
+            const filePreview = document.getElementById('filePreview');
+
+            if (method === 'url') {
+                urlBtn.classList.add('active');
+                fileBtn.classList.remove('active');
+                urlArea.style.display = 'block';
+                fileArea.style.display = 'none';
+                filePreview.style.display = 'none';
+            } else {
+                urlBtn.classList.remove('active');
+                fileBtn.classList.add('active');
+                urlArea.style.display = 'none';
+                fileArea.style.display = 'block';
+            }
+        }
+
+        function previewFile(event) {
+            const file = event.target.files[0];
+            if (file && file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById('filePreview');
+                    const previewImg = document.getElementById('previewImage');
+                    previewImg.src = e.target.result;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function cancelPhotoInput() {
+            document.getElementById('photoInputGroup').classList.remove('active');
+            document.getElementById('photoUrlInput').value = '';
+            document.getElementById('photoFileInput').value = '';
+            document.getElementById('filePreview').style.display = 'none';
+            uploadMethod = 'url';
+            switchUploadMethod('url');
+        }
+
+        function addPhoto() {
+            if (uploadMethod === 'url') {
+                const url = document.getElementById('photoUrlInput').value.trim();
+                if (!url) {
+                    alert('请输入照片链接');
+                    return;
+                }
+
+                if (!currentEvent.event.photos) {
+                    currentEvent.event.photos = [];
+                }
+
+                currentEvent.event.photos.push(url);
+                saveData();
+                renderPhotos();
+                cancelPhotoInput();
+            } else {
+                // 本地文件上传
+                const fileInput = document.getElementById('photoFileInput');
+                const file = fileInput.files[0];
+
+                if (!file) {
+                    alert('请选择照片文件');
+                    return;
+                }
+
+                if (!file.type.startsWith('image/')) {
+                    alert('请选择图片文件');
+                    return;
+                }
+
+                // 将文件转换为Base64
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const dataUrl = e.target.result;
+
+                    if (!currentEvent.event.photos) {
+                        currentEvent.event.photos = [];
+                    }
+
+                    currentEvent.event.photos.push(dataUrl);
+                    saveData();
+                    renderPhotos();
+                    cancelPhotoInput();
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function deletePhoto(index) {
+            if (!editMode) return;
+
+            if (confirm('确定要删除这张照片吗？')) {
+                currentEvent.event.photos.splice(index, 1);
+                saveData();
+                renderPhotos();
+            }
+        }
+
+        function viewPhoto(url) {
+            if (editMode) return;
+
+            document.getElementById('viewerImage').src = url;
+            document.getElementById('photoViewer').style.display = 'block';
+        }
+
+        function closePhotoViewer() {
+            document.getElementById('photoViewer').style.display = 'none';
+        }
+
+        function closeModal() {
+            if (currentEvent && editMode) {
+                saveEditableContent();
+                saveData();
+            }
+
+            document.getElementById('eventModal').style.display = 'none';
+            currentEvent = null;
+        }
+
+        window.onclick = function(event) {
+            const eventModal = document.getElementById('eventModal');
+            const addEventModal = document.getElementById('addEventModal');
+            const photoViewer = document.getElementById('photoViewer');
+
+            if (event.target === eventModal) {
+                closeModal();
+            } else if (event.target === addEventModal) {
+                closeAddEventModal();
+            } else if (event.target === photoViewer) {
+                closePhotoViewer();
+            }
+        }
+
+        function handleRegister() {
+            if (editMode) {
+                alert('当前为编辑模式，请关闭编辑模式后再进行报名');
+                return;
+            }
+
+            const link = document.getElementById('registerLink').value;
+            if (link) {
+                window.open(link, '_blank');
+            } else {
+                alert('该活动暂未设置报名链接，请联系管理员');
+            }
+        }
+
+        function toggleEditMode() {
+            if (!editMode) {
+                // 开启编辑模式需要验证密码
+                const inputPassword = prompt('请输入编辑密码：');
+
+                if (inputPassword === null) {
+                    // 用户取消
+                    return;
+                }
+
+                if (inputPassword !== EDIT_PASSWORD) {
+                    alert('密码错误，无法开启编辑模式！');
+                    return;
+                }
+            }
+
+            editMode = !editMode;
+            const indicator = document.getElementById('editIndicator');
+            const btn = document.getElementById('editModeText');
+
+            // 设置所有可编辑元素
+            const editableElements = document.querySelectorAll('[contenteditable]');
+            editableElements.forEach(el => {
+                el.contentEditable = editMode;
+            });
+
+            if (editMode) {
+                indicator.style.display = 'flex';
+                btn.textContent = '关闭编辑模式';
+                // 启用文字选择功能
+                enableAllSelectable();
+            } else {
+                indicator.style.display = 'none';
+                btn.textContent = '开启编辑模式';
+                // 禁用文字选择功能
+                disableAllSelectable();
+                saveData();
+            }
+
+            updateCalendar();
+
+            if (currentEvent) {
+                updateEditableMode();
+            }
+        }
+
+        function exportData() {
+            saveData();
+
+            const data = {
+                events: eventsData,
+                exportDate: new Date().toISOString()
+            };
+
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `质量安全活动数据_${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+
+            alert('数据导出成功！');
+        }
+
+        function shareLink() {
+            const url = window.location.href;
+
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(url).then(() => {
+                    alert('链接已复制到剪贴板！\n\n您可以通过以下方式分享：\n1. 微信：粘贴链接发送\n2. 邮件：粘贴到邮件正文\n3. 飞书：粘贴到聊天窗口');
+                });
+            } else {
+                const textarea = document.createElement('textarea');
+                textarea.value = url;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                alert('链接已复制到剪贴板！');
+            }
+        }
+
+        // ========== 文字选择和样式编辑功能 ==========
+
+        // 使元素可选择
+        function makeSelectable(element) {
+            if (!element) return;
+
+            element.classList.add('selectable');
+            element.addEventListener('click', selectElement);
+        }
+
+        // 移除选择功能
+        function removeSelectable(element) {
+            if (!element) return;
+
+            element.classList.remove('selectable');
+            element.classList.remove('selected');
+            element.removeEventListener('click', selectElement);
+        }
+
+        // 选中元素
+        function selectElement(e) {
+            if (!editMode) return;
+
+            e.stopPropagation();
+
+            // 移除之前选中元素的高亮
+            if (selectedElement) {
+                selectedElement.classList.remove('selected');
+            }
+
+            selectedElement = this;
+            selectedElement.classList.add('selected');
+
+            // 显示工具栏
+            const toolbar = document.getElementById('editToolbar');
+            toolbar.classList.add('active');
+
+            // 读取当前元素的样式并填充到工具栏
+            loadElementStyles(selectedElement);
+        }
+
+        // 加载元素样式到工具栏
+        function loadElementStyles(element) {
+            const computedStyle = window.getComputedStyle(element);
+
+            // 字体
+            const fontFamily = computedStyle.fontFamily;
+            document.getElementById('fontFamily').value = fontFamily.includes('Microsoft YaHei') ? "'Microsoft YaHei', sans-serif" :
+                                                          fontFamily.includes('SimHei') ? "'SimHei', sans-serif" :
+                                                          fontFamily.includes('SimSun') ? "'SimSun', serif" :
+                                                          fontFamily.includes('KaiTi') ? "'KaiTi', serif" :
+                                                          fontFamily.includes('FangSong') ? "'FangSong', serif" :
+                                                          fontFamily.includes('Arial') ? "Arial, sans-serif" :
+                                                          fontFamily.includes('Times') ? "'Times New Roman', serif" :
+                                                          'inherit';
+
+            // 字号
+            const fontSize = parseInt(computedStyle.fontSize);
+            document.getElementById('fontSize').value = fontSize;
+
+            // 字重
+            document.getElementById('fontWeight').value = computedStyle.fontWeight === '700' ? 'bold' :
+                                                          computedStyle.fontWeight === '600' ? '600' :
+                                                          computedStyle.fontWeight === '300' ? '300' :
+                                                          'normal';
+
+            // 文字颜色
+            const color = rgbToHex(computedStyle.color);
+            document.getElementById('textColor').value = color;
+            document.getElementById('textColorHex').value = color;
+
+            // 背景颜色
+            const bgColor = rgbToHex(computedStyle.backgroundColor);
+            if (bgColor !== '#000000' && computedStyle.backgroundColor !== 'rgba(0, 0, 0, 0)') {
+                document.getElementById('bgColor').value = bgColor;
+                document.getElementById('bgColorHex').value = bgColor;
+            }
+        }
+
+        // RGB转HEX
+        function rgbToHex(rgb) {
+            if (rgb.startsWith('#')) return rgb;
+
+            const match = rgb.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+            if (!match) return '#000000';
+
+            const r = parseInt(match[1]);
+            const g = parseInt(match[2]);
+            const b = parseInt(match[3]);
+
+            return '#' + [r, g, b].map(x => {
+                const hex = x.toString(16);
+                return hex.length === 1 ? '0' + hex : hex;
+            }).join('');
+        }
+
+        // 应用样式
+        function applyStyles() {
+            if (!selectedElement) {
+                alert('请先选中一个元素');
+                return;
+            }
+
+            const fontFamily = document.getElementById('fontFamily').value;
+            const fontSize = document.getElementById('fontSize').value;
+            const fontWeight = document.getElementById('fontWeight').value;
+            const textColor = document.getElementById('textColorHex').value;
+            const bgColor = document.getElementById('bgColorHex').value;
+
+            // 应用样式
+            if (fontFamily !== 'inherit') {
+                selectedElement.style.fontFamily = fontFamily;
+            }
+            if (fontSize) {
+                selectedElement.style.fontSize = fontSize + 'px';
+            }
+            selectedElement.style.fontWeight = fontWeight;
+            selectedElement.style.color = textColor;
+            if (bgColor && bgColor !== '#ffffff') {
+                selectedElement.style.backgroundColor = bgColor;
+            }
+
+            // 保存样式到dataset
+            selectedElement.dataset.customFont = fontFamily;
+            selectedElement.dataset.customSize = fontSize;
+            selectedElement.dataset.customWeight = fontWeight;
+            selectedElement.dataset.customColor = textColor;
+            selectedElement.dataset.customBgColor = bgColor;
+
+            // 保存到localStorage
+            saveElementStyles();
+
+            alert('样式已应用！');
+        }
+
+        // 重置样式
+        function resetStyles() {
+            if (!selectedElement) {
+                alert('请先选中一个元素');
+                return;
+            }
+
+            if (!confirm('确定要重置此元素的样式吗？')) {
+                return;
+            }
+
+            // 移除自定义样式
+            selectedElement.style.fontFamily = '';
+            selectedElement.style.fontSize = '';
+            selectedElement.style.fontWeight = '';
+            selectedElement.style.color = '';
+            selectedElement.style.backgroundColor = '';
+
+            // 清除dataset
+            delete selectedElement.dataset.customFont;
+            delete selectedElement.dataset.customSize;
+            delete selectedElement.dataset.customWeight;
+            delete selectedElement.dataset.customColor;
+            delete selectedElement.dataset.customBgColor;
+
+            // 保存到localStorage
+            saveElementStyles();
+
+            alert('样式已重置！');
+        }
+
+        // 保存元素样式到localStorage
+        function saveElementStyles() {
+            const styles = {};
+            const selectableElements = document.querySelectorAll('.selectable');
+
+            selectableElements.forEach((el, index) => {
+                const id = el.id || `selectable-${index}`;
+                const customStyles = {};
+
+                if (el.dataset.customFont) customStyles.fontFamily = el.dataset.customFont;
+                if (el.dataset.customSize) customStyles.fontSize = el.dataset.customSize + 'px';
+                if (el.dataset.customWeight) customStyles.fontWeight = el.dataset.customWeight;
+                if (el.dataset.customColor) customStyles.color = el.dataset.customColor;
+                if (el.dataset.customBgColor) customStyles.backgroundColor = el.dataset.customBgColor;
+
+                if (Object.keys(customStyles).length > 0) {
+                    styles[id] = customStyles;
+                }
+            });
+
+            localStorage.setItem('elementStyles', JSON.stringify(styles));
+        }
+
+        // 加载保存的样式
+        function loadElementStyles() {
+            const styles = JSON.parse(localStorage.getItem('elementStyles') || '{}');
+            Object.keys(styles).forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    Object.assign(el.style, styles[id]);
+
+                    // 保存到dataset
+                    if (styles[id].fontFamily) el.dataset.customFont = styles[id].fontFamily;
+                    if (styles[id].fontSize) el.dataset.customSize = parseInt(styles[id].fontSize);
+                    if (styles[id].fontWeight) el.dataset.customWeight = styles[id].fontWeight;
+                    if (styles[id].color) el.dataset.customColor = styles[id].color;
+                    if (styles[id].backgroundColor) el.dataset.customBgColor = styles[id].backgroundColor;
+                }
+            });
+        }
+
+        // 为所有文字元素添加选择功能
+        function enableAllSelectable() {
+            // 头部和主要容器的标题
+            const header = document.getElementById('pageHeader');
+            if (header) makeSelectable(header);
+
+            const honorSystem = document.getElementById('honorSystemSection');
+            if (honorSystem) makeSelectable(honorSystem);
+
+            // 标题元素
+            ['mainTitle', 'mainSubtitle', 'honorTitle'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) makeSelectable(el);
+            });
+
+            // 金字塔层级内的文字
+            document.querySelectorAll('.pyramid-level .pyramid-content h3, .pyramid-level .pyramid-content p').forEach(el => {
+                makeSelectable(el);
+            });
+
+            // 月份卡片标题
+            document.querySelectorAll('.month-name').forEach(el => makeSelectable(el));
+
+            // 活动项标题
+            document.querySelectorAll('.event-title').forEach(el => makeSelectable(el));
+
+            // 所有contenteditable元素
+            document.querySelectorAll('[contenteditable="true"]').forEach(el => {
+                if (el.id) {
+                    makeSelectable(el);
+                }
+            });
+        }
+
+        // 禁用所有选择功能
+        function disableAllSelectable() {
+            document.querySelectorAll('.selectable').forEach(el => {
+                removeSelectable(el);
+            });
+
+            // 隐藏工具栏
+            const toolbar = document.getElementById('editToolbar');
+            toolbar.classList.remove('active');
+
+            // 清除选中状态
+            if (selectedElement) {
+                selectedElement.classList.remove('selected');
+                selectedElement = null;
+            }
+        }
+
+        // 颜色选择器和十六进制输入框同步
+        document.getElementById('textColor').addEventListener('input', function(e) {
+            document.getElementById('textColorHex').value = e.target.value;
+        });
+
+        document.getElementById('textColorHex').addEventListener('input', function(e) {
+            const hex = e.target.value;
+            if (/^#[0-9A-Fa-f]{6}$/.test(hex)) {
+                document.getElementById('textColor').value = hex;
+            }
+        });
+
+        document.getElementById('bgColor').addEventListener('input', function(e) {
+            document.getElementById('bgColorHex').value = e.target.value;
+        });
+
+        document.getElementById('bgColorHex').addEventListener('input', function(e) {
+            const hex = e.target.value;
+            if (/^#[0-9A-Fa-f]{6}$/.test(hex)) {
+                document.getElementById('bgColor').value = hex;
+            }
+        });
+
+        // 点击页面其他地方取消选中
+        document.addEventListener('click', function(e) {
+            if (!editMode) return;
+
+            const toolbar = document.getElementById('editToolbar');
+            if (!toolbar.contains(e.target) && !e.target.classList.contains('selectable')) {
+                if (selectedElement) {
+                    selectedElement.classList.remove('selected');
+                    selectedElement = null;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
